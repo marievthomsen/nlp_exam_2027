@@ -1,0 +1,20 @@
+{
+    "test_samples": 176453,
+    "test_speakers": 95,
+    "accuracy": 0.6719919752001949,
+    "majority_baseline_accuracy": 0.651317914685497,
+    "balanced_accuracy": 0.5982305426143825,
+    "precision_macro": 0.6273162547669409,
+    "recall_macro": 0.5982305426143825,
+    "f1_macro": 0.5997780704372795,
+    "f1_weighted": 0.6512275751701714,
+    "mcc": 0.2236635400720248,
+    "roc_auc": 0.6660623974197752,
+    "roc_auc_ci_low": 0.6136495418568598,
+    "roc_auc_ci_high": 0.727889570534099,
+    "average_precision_female": 0.5138106758302576,
+    "female_share_baseline_for_ap": 0.348682085314503,
+    "speaker_level_roc_auc": 0.7877145438121048,
+    "share_female_true": 0.348682085314503,
+    "share_female_predicted": 0.22654191201056373
+}

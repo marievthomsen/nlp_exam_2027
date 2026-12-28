@@ -1,0 +1,26 @@
+{
+    "speaker_accuracy_by_gender": [
+        {
+            "gender": "male",
+            "n_speakers": 54,
+            "median_speaker_accuracy": 0.8373493484315027,
+            "n_mostly_misclassified": 2,
+            "share_mostly_misclassified": 0.037037037037037035,
+            "mean_of_speaker_mean_p_female": 0.3443092703819275
+        },
+        {
+            "gender": "female",
+            "n_speakers": 41,
+            "median_speaker_accuracy": 0.3570317361543248,
+            "n_mostly_misclassified": 31,
+            "share_mostly_misclassified": 0.7560975609756098,
+            "mean_of_speaker_mean_p_female": 0.4509826898574829
+        }
+    ],
+    "error_share_top10_speakers": 0.5738795397214831,
+    "error_share_top10pct_speakers": 0.5738795397214831,
+    "r2_gender": 0.07662692666053772,
+    "r2_party": 0.04358138516545296,
+    "r2_speaker": 0.18921314179897308,
+    "speaker_level_auc": 0.7877145438121048
+}

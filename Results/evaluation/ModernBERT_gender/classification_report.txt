@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+       dreng     0.7215    0.8617    0.7854    114927
+        pige     0.5940    0.3783    0.4622     61490
+
+    accuracy                         0.6932    176417
+   macro avg     0.6577    0.6200    0.6238    176417
+weighted avg     0.6770    0.6932    0.6727    176417
