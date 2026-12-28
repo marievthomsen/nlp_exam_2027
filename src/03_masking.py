@@ -71,20 +71,28 @@ df["speech_masked"] = df["speech_masked"].apply(mask_names)
 
 # ------------------ MASKING POLITICAL PARTY -----------------
 party_names = [
-    "Det Radikale Venstre", "Radikale Venstre", "De Radikale", "Radikale",
-    "Det Konservative Folkeparti", "Konservative",
+    "Det Radikale Venstre", "Radikale Venstre",
+    "Det Konservative Folkeparti", "Konservative Folkeparti",
     "Dansk Folkeparti", "Socialistisk Folkeparti", "Liberal Alliance",
-    "Enhedslisten", "Alternativet", "Nye Borgerlige", "Moderaterne",
-    "Danmarksdemokraterne", "Kristendemokraterne", "Kristeligt Folkeparti",
-    "Fremskridtspartiet", "Centrum-Demokraterne", "Retsforbundet",
-    "Venstre", "Socialdemokratiet", "Socialdemokraterne",
-    "Frie Grønne", "Borgernes parti",
+    "Enhedslisten", "Nye Borgerlige", "Danmarksdemokraterne",
+    "Kristendemokraterne", "Kristeligt Folkeparti", "Kristelige Folkeparti",
+    "Fremskridtspartiet", "Centrum-Demokraterne", "Centrum Demokraterne",
+    "Centrumdemokraterne", "Retsforbundet", "Socialdemokratiet",
+    "Socialdemokraterne", "Frie Grønne", "Borgernes Parti",
+    # Older parties
+    
+    "Ny Alliance", "Frihed 2000", "Demokratisk Fornyelse", "Borgerligt Centrum",
+    
     # Greenland and the Faroe Islands
     "Inuit Ataqatigiit", "Siumut", "Atassut", "Demokraatit", "Naleraq",
-    "Tjóðveldi", "Javnaðarflokkurin", "Sambandsflokkurin", "Fólkaflokkurin",
-    # Abbreviations
-    "SF", "DF", "LA", "KF", "KD",
+    "Kattusseqatigiit", "Tjóðveldisflokkurin", "Tjóðveldi",
+    "Javnaðarflokkurin", "Sambandsflokkurin", "Fólkaflokkurin",
+    "Sjálvstýrisflokkurin", "Miðflokkurin",
+
+    "De Radikale", "Radikale", "Konservative", "Venstre", "Alternativet",
+    "Moderaterne", "SF", "DF", "LA", "KF", "KD", "KrF", "KRF", "CD",
 ]
+
 party_names = sorted(party_names, key=len, reverse=True)
 
 party_pattern = re.compile(
@@ -110,4 +118,6 @@ print(df["text"].str.findall(party_pattern).explode().value_counts().head(40))
 
 
 # ------------------- SAVING DATASET ---------------------------
+df = df.drop(columns=["text"])
+
 df.to_csv("../Data/speeches_with_masking.csv", index=False, encoding="utf-8-sig")
