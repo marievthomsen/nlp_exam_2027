@@ -2,8 +2,8 @@
 
 Scripts are numbered in the order they should be run. Run them from inside this folder.
 
-| Script | Description | GPU |
-|---|---|---|
+| Script | Description |
+|---|---|
 | **Preprocessing** | |
 | `00_loading_rds.py` | Converts the corpus from `.rds` to `.csv`|
 | `01_cleaning.py` | Removes chair speeches, creates speaker IDs, and cleans party and bloc |
