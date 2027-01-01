@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "Results"/"ELFEN"/"full_results.csv"
 RESULTS_PATH = ROOT / "Results"/"ELFEN"
 
-SPEAKER = "speaker_id"    # speaker ID column in the results file
-REFERENCE = "dreng"         # gender the other one is compared with
+SPEAKER = "speaker_id" 
+REFERENCE = "dreng" 
 OTHER = "pige"
 FEATURES = ["avg_dominance", "avg_arousal", "mtld"]
 
@@ -21,16 +21,15 @@ for feature in FEATURES:
     data = df.dropna(subset=[feature, SPEAKER, "group"])
     print(f"\nFitting {feature} on {len(data)} speeches...", flush=True)
 
-    # fit on a standardised score (mean 0, SD 1), which is numerically much more stable
     sd = data[feature].std()
     data = data.assign(z=(data[feature] - data[feature].mean()) / sd)
 
     model = smf.mixedlm(
         f"z ~ C(gender, Treatment('{REFERENCE}')) + C(group)",
         data=data,
-        groups=data[SPEAKER],  # random intercept per speaker
+        groups=data[SPEAKER],
     )
-    fit = model.fit(reml=True, method="powell")  # the default optimiser failed in testing
+    fit = model.fit(reml=True, method="powell")
 
     term = f"C(gender, Treatment('{REFERENCE}'))[T.{OTHER}]"
     low, high = fit.conf_int().loc[term]
@@ -46,7 +45,6 @@ for feature in FEATURES:
         "ci_high": high * sd,
         "p_value": fit.pvalues[term],
         "standardised": fit.params[term],
-        # share of the remaining variation that is between speakers
         "icc": speaker_var / (speaker_var + fit.scale),
         "converged": fit.converged,
     })

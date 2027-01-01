@@ -10,7 +10,7 @@ from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
                           DataCollatorWithPadding, Trainer, TrainingArguments, set_seed, TrainerCallback)
 
 
-SMOKE_TEST = False       # True = tiny run to check it works
+SMOKE_TEST = False 
 TRAIN_SUBSET = 100_000
 VAL_SUBSET = 15_000
 
@@ -23,12 +23,14 @@ set_seed(2003)
 
 tokenized = load_from_disk(str(ROOT / "Data" / "tokenized"))
 n_train, n_val = (200, 100) if SMOKE_TEST else (TRAIN_SUBSET, VAL_SUBSET)
+
 train_data = tokenized["train"].shuffle(seed=2003).select(range(n_train))
 val_data = tokenized["validation"].shuffle(seed=2003).select(range(n_val))
 
 tokenizer = AutoTokenizer.from_pretrained(model_id, cache_dir=model_path)
 
-def model_init():   # gives every trial a fresh model
+# Loads fresh model for every trial
+def model_init(): 
     return AutoModelForSequenceClassification.from_pretrained(
         model_id, num_labels=2, cache_dir=model_path)
 
@@ -73,7 +75,7 @@ pruner = optuna.pruners.MedianPruner(
     n_warmup_steps=0
 )
 
-# Separate smoke-test and real optimisation databases
+# Separate smoke-test and real optimisation
 study_name = (
     "modernbert_smoke"
     if SMOKE_TEST

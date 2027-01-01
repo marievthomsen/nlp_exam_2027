@@ -53,11 +53,11 @@ def replace_name(match):
     lower = word.lower()
     if lower in name_parts:
         return "NAVN"
-    if lower.endswith("s") and lower[:-1] in name_parts:   # "Jensens"
+    if lower.endswith("s") and lower[:-1] in name_parts:
         return "NAVNs"
     return word
 
-# Merge full names into one token, also with initials ("Jan E. Jørgensen")
+# Merge full names into one token
 merge_names = re.compile(r"\bNAVN(?:\s+(?:[A-ZÆØÅ]\.\s*)?NAVN)+")
 
 def mask_names(text):
@@ -78,17 +78,12 @@ party_names = [
     "Kristendemokraterne", "Kristeligt Folkeparti", "Kristelige Folkeparti",
     "Fremskridtspartiet", "Centrum-Demokraterne", "Centrum Demokraterne",
     "Centrumdemokraterne", "Retsforbundet", "Socialdemokratiet",
-    "Socialdemokraterne", "Frie Grønne", "Borgernes Parti",
-    # Older parties
-    
+    "Socialdemokraterne", "Frie Grønne", "Borgernes Parti",    
     "Ny Alliance", "Frihed 2000", "Demokratisk Fornyelse", "Borgerligt Centrum",
-    
-    # Greenland and the Faroe Islands
     "Inuit Ataqatigiit", "Siumut", "Atassut", "Demokraatit", "Naleraq",
     "Kattusseqatigiit", "Tjóðveldisflokkurin", "Tjóðveldi",
     "Javnaðarflokkurin", "Sambandsflokkurin", "Fólkaflokkurin",
     "Sjálvstýrisflokkurin", "Miðflokkurin",
-
     "De Radikale", "Radikale", "Konservative", "Venstre", "Alternativet",
     "Moderaterne", "SF", "DF", "LA", "KF", "KD", "KrF", "KRF", "CD",
 ]

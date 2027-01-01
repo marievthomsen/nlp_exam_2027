@@ -109,8 +109,5 @@ print(
     .value_counts(dropna=False)
 )
 
-# ----------------- FILTERING TO ONLY INCLUDE DATA FROM API ----------------
-
-
 # ----------------- SAVING TO CSV ----------------
 df.to_csv("../Data/speeches_filtered.csv", index=False, encoding="utf-8-sig")

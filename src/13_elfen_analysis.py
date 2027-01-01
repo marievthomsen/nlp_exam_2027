@@ -13,19 +13,18 @@ DATA_PATH = ROOT / "Data" / "speeches_with_masking.csv"
 LEXICON_PATH = ROOT / "Data" / "Danish-NRC-VAD-Lexicon.txt"
 RESULTS_PATH = ROOT / "Results"/"ELFEN"
 
-TEST_SIZE = None  # number of random texts to test on; set to None for the full run
+TEST_SIZE = None 
 CPUS = 32
 
 
 def load():
-    """Load the model and lexicon once in each process."""
     global nlp, lexicon
     nlp = spacy.load("da_core_news_sm", disable=["parser", "ner"])
     lexicon = (
         pl.read_csv(LEXICON_PATH, separator="\t", quote_char=None)
         .select(pl.col("Danish Word").str.to_lowercase(), arousal="Arousal", dominance="Dominance")
         .group_by("Danish Word").mean()
-        .rename({"Danish Word": "Danish"})  # the column name ELFEN expects
+        .rename({"Danish Word": "Danish"})
     )
 
 
@@ -54,4 +53,3 @@ if __name__ == "__main__":
 
     name = "test" if TEST_SIZE else "full"
     result.write_csv(RESULTS_PATH / f"{name}_results.csv")
-    print(f"Texts without an MTLD score: {result['mtld'].null_count()} of {len(result)}")

@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "Results"/"ELFEN"/"full_results.csv"
 PLOT_PATH = ROOT / "Plots"
 
-# gender value in your data: (label in the legend, colour)
+# gender value in data
 GENDERS = {
     "dreng": ("Men", "#1f77b4"),
     "pige": ("Women", "#d62728"),
@@ -34,7 +34,7 @@ for column, (title, ylabel) in FEATURES.items():
     sns.lineplot(
         data=data, x="year", y=column, hue="gender",
         hue_order=list(GENDERS), palette={g: c for g, (_, c) in GENDERS.items()},
-        marker="o", errorbar=("se", 1.96), ax=ax,  # shaded 95% interval
+        marker="o", errorbar=("se", 1.96), ax=ax,
     )
     ax.set(title=title, xlabel="Year", ylabel=ylabel)
 

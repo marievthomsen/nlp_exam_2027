@@ -1,27 +1,3 @@
-"""
-10_evaluation.py
-
-Evaluates the saved test predictions from 09_test_inference.py.
-Does NOT load the model, so it runs in seconds on any machine.
-
-Part 1  Overall results: metrics, classification report, confusion matrix
-Part 2  Per political bloc and per party (incl. ROC-AUC), plus one pooled
-        within-party AUC (same-party comparisons only)
-
-ROC-AUC is calculated from P(female). Confidence intervals come from a
-cluster bootstrap that resamples SPEAKERS (not speeches), because speeches
-by the same speaker are not independent.
-
-Outputs:
-    Results/Test evaluation/ModernBERT_gender/
-        test_metrics.json
-        test_classification_report.txt
-        test_confusion_matrix.npy
-        group_analysis/bloc_metrics.csv
-        group_analysis/party_metrics.csv
-    Plots/test_confusion_matrix_final.png
-"""
-
 import json
 from pathlib import Path
 
@@ -62,10 +38,10 @@ PARTY_COL = "group"
 BLOC_COL = "bloc"
 SPEAKER_COL = "speaker_id"
 
-LABEL_NAMES = ["dreng", "pige"]      # 0 = male, 1 = female
+LABEL_NAMES = ["dreng", "pige"]  
 PLOT_NAMES = ["Male", "Female"]
 
-N_BOOT = 1000                # speaker-level bootstrap resamples
+N_BOOT = 1000          
 MIN_SPEAKERS_FOR_CI = 5      # fewer speakers -> CI is not meaningful
 SEED = 2003
 
@@ -118,8 +94,6 @@ metadata["y_true"] = metadata["y_true"].astype(int)
 metadata["y_pred"] = y_pred
 metadata["p_female"] = p_female
 
-print("Metadata and predictions are aligned.")
-
 
 # ------------------ HELPERS --------------------------------
 
@@ -147,13 +121,6 @@ def cluster_bootstrap_auc(y, p, speakers, n_boot, seed):
 
 
 def pooled_within_group_auc(y, p, groups):
-    """
-    ROC-AUC using only comparisons between speeches from the SAME group:
-    the probability that a female speech gets a higher P(female) than a
-    male speech from the same party. Per-party AUCs are combined with
-    weights n_female * n_male (the number of male-female pairs), so
-    large parties count more. Groups with one gender only are skipped.
-    """
     num = den = 0.0
     for group in np.unique(groups):
         m = groups == group
@@ -269,7 +236,7 @@ def evaluate_by(column, group_type):
     return pd.DataFrame(rows).sort_values("n_speeches", ascending=False)
 
 
-# ================== PART 1: OVERALL RESULTS ==================
+# -------------------- OVERALL RESULTS ----------------------
 
 print("\n" + "=" * 60)
 print("OVERALL TEST RESULTS")
@@ -362,7 +329,7 @@ plt.savefig(PLOT_PATH / "test_confusion_matrix_final.png", dpi=300, bbox_inches=
 plt.close()
 
 
-# ================== PART 2: BLOC AND PARTY ==================
+# ---------------------- BLOC AND PARTY --------------------
 
 SUMMARY_COLS = [
     "group", "n_speeches", "n_speakers", "share_female",
@@ -371,25 +338,14 @@ SUMMARY_COLS = [
     "roc_auc_ci_low", "roc_auc_ci_high",
 ]
 
-print("\n" + "=" * 60)
-print("POLITICAL BLOCS")
-print("=" * 60)
 
 bloc_results = evaluate_by(BLOC_COL, "bloc")
 print(bloc_results[SUMMARY_COLS].round(3).to_string(index=False))
 bloc_results.to_csv(GROUP_PATH / "bloc_metrics.csv", index=False)
 
-print("\n" + "=" * 60)
-print("PARTIES")
-print("=" * 60)
-
 party_results = evaluate_by(PARTY_COL, "party")
 print(party_results[SUMMARY_COLS].round(3).to_string(index=False))
 party_results.to_csv(GROUP_PATH / "party_metrics.csv", index=False)
-
-print("\n" + "=" * 60)
-print("POOLED WITHIN-PARTY AUC")
-print("=" * 60)
 
 party_array = metadata[PARTY_COL].astype(str).to_numpy()
 
@@ -402,10 +358,6 @@ pooled_low, pooled_high = cluster_bootstrap_pooled_auc(
 print(
     f"Pooled within-party ROC-AUC: {pooled_auc:.3f} "
     f"[95% CI {pooled_low:.3f}, {pooled_high:.3f}]"
-)
-print(
-    "(only comparisons between speeches from the same party; weighted by "
-    "number of male-female pairs per party; speaker-clustered bootstrap)"
 )
 
 with open(GROUP_PATH / "pooled_within_party_auc.json", "w", encoding="utf-8") as f:
@@ -420,9 +372,4 @@ with open(GROUP_PATH / "pooled_within_party_auc.json", "w", encoding="utf-8") as
         indent=4,
     )
 
-print(
-    f"\nNote: ROC-AUC is undefined for groups with one gender only, and "
-    f"confidence intervals are only given for groups with at least "
-    f"{MIN_SPEAKERS_FOR_CI} test speakers."
-)
 print(f"\nAll results saved to: {RESULTS_PATH}")
