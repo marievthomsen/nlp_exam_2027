@@ -15,6 +15,7 @@ A Scandinavian [ModernBERT-large](https://huggingface.co/AI-Sweden-Models/Modern
 <p align="center">
   <img src="Plots/project_pipeline.png" alt="Project pipeline" width="350">
 </p>
+
 ### Main results
 
 | Metric (test set: 176,453 speeches, 95 speakers) | Score |
