@@ -17,7 +17,7 @@ Scripts are numbered in the order they should be run. Run them from inside this 
 | `08_evaluating_model.py` | Evaluates the model on the validation set |
 | `09_testing.py` | Generates and saves predictions for the test set |
 | `10_evaluation.py` | Calculates test metrics overall, per bloc, and per party |
-| `11_error_analysis.py` | Examines errors by speaker and checks for masking leakage |
+| `11_error_analysis.py` | Examines errors by speaker and checks for masking leakage (not used for the paper) |
 | `12_gender_distributions.py` | Calculates the gender distribution per party |
 | **Linguistic features** | |
 | `13_elfen_analysis.py` | Extracts dominance, arousal, and lexical diversity (MTLD) |
