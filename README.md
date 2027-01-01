@@ -13,7 +13,7 @@ This repository contains the code for a study of whether speaker gender can be p
 A Scandinavian [ModernBERT-large](https://huggingface.co/AI-Sweden-Models/ModernBERT-large) is fine-tuned to classify speaker gender, with names, pronouns, and party names masked. Linguistic features are extracted with ELFEN and compared using linear mixed-effects models.
 
 <p align="center">
-  <img src="Plots/Gender_classification_pipeline.png" alt="Project pipeline" width="450">
+  <img src="Plots/project_pipeline.png" alt="Project pipeline" width="450">
 </p>
 ### Main results
 
